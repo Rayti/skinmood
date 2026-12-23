@@ -1,0 +1,12 @@
+[
+  { "id": "clouds", "text": "W pochmurny dzień nie trzeba używać kremu z filtrem.", "fact": false, "why": "Promieniowanie UV przenika przez chmury, więc ochrona ma sens przez cały rok.", "treatment": "moist" },
+  { "id": "oily", "text": "Tłusta skóra nie potrzebuje nawilżania.", "fact": false, "why": "Tłustej skórze też może brakować wody. Potrzebuje po prostu lekkiej formuły.", "treatment": "moist" },
+  { "id": "both", "text": "Skóra może być tłusta i odwodniona jednocześnie.", "fact": true, "why": "Tłuszcz i woda to dwie różne rzeczy, więc skóra może się świecić i być spragniona.", "treatment": "moist" },
+  { "id": "brow", "text": "Wyrwany włosek brwi zawsze odrośnie.", "fact": false, "why": "Po wielu latach wyrywania niektóre włoski mogą już nie wrócić.", "treatment": "henna" },
+  { "id": "lash", "text": "Rzęsy naturalnie wypadają i odrastają.", "fact": true, "why": "Każda rzęsa ma swój cykl życia, więc kilka wypadających dziennie to nic dziwnego.", "treatment": "lift" },
+  { "id": "scrub", "text": "Im mocniej szorujesz twarz, tym będzie czystsza.", "fact": false, "why": "Mocne tarcie podrażnia skórę. Lepiej oczyszczać ją delikatnie.", "treatment": "hydrogen" },
+  { "id": "makeup", "text": "Makijaż warto zmyć przed snem, nawet gdy jesteś zmęczona.", "fact": true, "why": "Resztki makijażu i zanieczyszczeń mogą zapychać pory.", "treatment": "hydrogen" },
+  { "id": "window", "text": "Przez szybę w oknie nie dociera żadne promieniowanie UV.", "fact": false, "why": "Zwykła szyba przepuszcza część promieniowania UVA.", "treatment": "moist" },
+  { "id": "sleep", "text": "Sen wpływa na wygląd skóry.", "fact": true, "why": "W nocy skóra się regeneruje, a po zarwanej nocy często widać zmęczenie.", "treatment": "moist" },
+  { "id": "squeeze", "text": "Samodzielne wyciskanie to najlepszy sposób na zaskórniki.", "fact": false, "why": "Łatwo o podrażnienie i ślady. Lepiej zostawić to specjaliście.", "treatment": "hydrogen" }
+]

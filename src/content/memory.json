@@ -1,0 +1,8 @@
+[
+  { "art": "mask", "title": "Maska nawilżająca", "fact": "Maska daje skórze porcję nawilżenia i chwilę tylko dla Ciebie.", "treatment": "moist" },
+  { "art": "bottle", "title": "Serum", "fact": "Serum nakłada się po oczyszczeniu, a przed kremem.", "treatment": "moist" },
+  { "art": "jar", "title": "Krem", "fact": "Krem pomaga zatrzymać wodę w skórze.", "treatment": "moist" },
+  { "art": "drop", "title": "Oczyszczanie wodorowe", "fact": "Woda wzbogacona wodorem pomaga delikatnie oczyścić pory.", "treatment": "hydrogen" },
+  { "art": "brush", "title": "Henna brwi", "fact": "Henna barwi włoski i skórę pod nimi, więc brwi wyglądają na pełniejsze.", "treatment": "henna" },
+  { "art": "roller", "title": "Roller do twarzy", "fact": "Chłodny roller przyjemnie odświeża i pomaga się rozluźnić.", "treatment": "moist" }
+]

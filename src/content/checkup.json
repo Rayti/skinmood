@@ -1,0 +1,32 @@
+{
+  "areas": [
+    { "id": "brwi", "name": "Brwi", "sub": "Kształt, kolor, ułożenie" },
+    { "id": "rzesy", "name": "Rzęsy", "sub": "Podkręcenie lub długość" },
+    { "id": "skora", "name": "Skóra", "sub": "Oczyszczenie, nawilżenie" }
+  ],
+  "last": {
+    "brwi": "Kiedy był Twój ostatni zabieg na brwi?",
+    "rzesy": "Kiedy był Twój ostatni zabieg na rzęsy?",
+    "skora": "Kiedy był Twój ostatni zabieg na twarz?"
+  },
+  "lastOptions": [
+    { "id": "recent", "text": "W ostatnim miesiącu" },
+    { "id": "mid", "text": "Od 1 do 3 miesięcy temu" },
+    { "id": "old", "text": "Dawniej" },
+    { "id": "never", "text": "Jeszcze nigdy" }
+  ],
+  "questions": {
+    "brwi": [
+      { "q": "Czego brakuje Twoim brwiom?", "options": [ { "text": "Koloru i wyraźnego kształtu", "pick": "henna", "because": "Chcesz mocniejszego koloru i wyraźnego kształtu." }, { "text": "Ułożenia i gęstości", "pick": "brows", "because": "Chcesz, aby brwi były ułożone i wyglądały na pełniejsze." } ] },
+      { "q": "Jak układają się Twoje włoski?", "options": [ { "text": "Grzecznie, raczej się trzymają", "pick": "henna" }, { "text": "Każdy w swoją stronę", "pick": "brows" } ] }
+    ],
+    "rzesy": [
+      { "q": "O jakim efekcie marzysz?", "options": [ { "text": "Naturalnym, z moich rzęs", "pick": "lift", "because": "Wolisz podkreślić własne rzęsy." }, { "text": "Wyraźnie dłuższych i gęstszych", "pick": "lashes", "because": "Chcesz wyraźnie dłuższych i gęstszych rzęs." } ] },
+      { "q": "Ile czasu chcesz poświęcać na pielęgnację rzęs?", "options": [ { "text": "Jak najmniej", "pick": "lift" }, { "text": "Mogę regularnie wpadać na uzupełnienie", "pick": "lashes" } ] }
+    ],
+    "skora": [
+      { "q": "Co najbardziej Ci dziś przeszkadza?", "options": [ { "text": "Suchość i ściągnięcie", "pick": "moist", "because": "Twoja skóra jest sucha i potrzebuje nawilżenia." }, { "text": "Zaskórniki i rozszerzone pory", "pick": "hydrogen", "because": "Twoja skóra potrzebuje oczyszczenia porów." }, { "text": "Szary, zmęczony koloryt", "pick": "hydrogen", "because": "Twojej skórze przyda się odświeżenie i blask." } ] },
+      { "q": "Jak czuje się Twoja skóra po umyciu?", "options": [ { "text": "Ściągnięta", "pick": "moist" }, { "text": "Szybko się błyszczy", "pick": "hydrogen" }, { "text": "W porządku", "pick": null } ] }
+    ]
+  }
+}

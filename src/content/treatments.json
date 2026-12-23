@@ -1,0 +1,8 @@
+[
+  { "id": "henna", "area": "brwi", "name": "Henna i regulacja brwi", "does": "Nadaje brwiom kształt i podkreśla ich kolor.", "feels": "Szybko i prosto. Regulacja może lekko szczypać.", "time": "Około 45 minut", "every": "co 2–4 tygodnie", "weeks": 3, "minutes": 45, "price": null },
+  { "id": "brows", "area": "brwi", "name": "Laminacja brwi", "does": "Układa i utrwala włoski. Brwi wyglądają na pełniejsze.", "feels": "Leżysz wygodnie, a preparaty działają za Ciebie.", "time": "60–90 minut", "every": "co 6–8 tygodni", "weeks": 7, "minutes": 90, "price": null },
+  { "id": "lift", "area": "rzesy", "name": "Lifting i laminacja rzęs", "does": "Podkręca i podkreśla Twoje naturalne rzęsy.", "feels": "Zamykasz oczy i odpoczywasz.", "time": "60–90 minut", "every": "co 6–8 tygodni", "weeks": 7, "minutes": 90, "price": null },
+  { "id": "lashes", "area": "rzesy", "name": "Przedłużanie rzęs 1:1", "does": "Do każdej naturalnej rzęsy doklejamy jedną nową.", "feels": "Leżysz z zamkniętymi oczami. Można się zdrzemnąć.", "time": "Około 2 godzin", "every": "uzupełnienie co 3–4 tygodnie", "weeks": 3, "minutes": 120, "price": null },
+  { "id": "hydrogen", "area": "skora", "name": "Oczyszczanie wodorowe", "does": "Oczyszcza pory, wygładza i rozświetla cerę.", "feels": "Bezbolesne. Czuć wodę i delikatne zasysanie.", "time": "Około 60 minut", "every": "co 2–4 tygodnie", "weeks": 3, "minutes": 60, "price": null },
+  { "id": "moist", "area": "skora", "name": "Zabieg nawilżający", "does": "Przywraca nawilżenie suchej, ściągniętej skórze.", "feels": "Chłodno i przyjemnie, jak szklanka wody dla skóry.", "time": "Około 60 minut", "every": "co 4 tygodnie", "weeks": 4, "minutes": 60, "price": null }
+]
