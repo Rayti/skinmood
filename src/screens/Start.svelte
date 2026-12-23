@@ -13,7 +13,7 @@
 </script>
 
 <main class="screen">
-  <div class="logo"><img src="/logo.png" alt="Skin Mood. Kosmetologia Sylwia Faszczewska" width="942" height="245" /></div>
+  <div class="logo"><img src="{import.meta.env.BASE_URL}logo.png" alt="Skin Mood. Kosmetologia Sylwia Faszczewska" width="942" height="245" /></div>
   <div class="stage">
     <svg viewBox="30 110 330 410" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <circle cx="195" cy="330" r="215" fill="#f1c3b7" />
