@@ -14,6 +14,7 @@
   import CheckUp from './screens/CheckUp.svelte';
   import Treatments from './screens/Treatments.svelte';
   import Calm from './screens/Calm.svelte';
+  import Backdrop from './ui/Backdrop.svelte';
   import Privacy from './screens/Privacy.svelte';
 
   const rooms = { mit: Myth, gabinet: GlowUp, polka: Memory, taras: Drops, oddech: Breathe, ukladanka: Puzzle, final: Finale, mapa: SalonMap };
@@ -26,6 +27,7 @@
   );
 </script>
 
+<Backdrop />
 {#key route.name}
   <Screen />
 {/key}

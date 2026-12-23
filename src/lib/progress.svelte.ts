@@ -14,10 +14,11 @@ interface Progress {
   moodBefore: string | null;
   moodAfter: string | null;
   seenMyths: string[];
+  bestDrops: number;
 }
 
 const KEY = 'skinmood-v1';
-const fresh = (): Progress => ({ companion: null, done: [], moodBefore: null, moodAfter: null, seenMyths: [] });
+const fresh = (): Progress => ({ companion: null, done: [], moodBefore: null, moodAfter: null, seenMyths: [], bestDrops: 0 });
 
 function load(): Progress {
   try {
@@ -45,8 +46,8 @@ export function complete(id: RoomId): void {
   save();
 }
 
-/** Starts the journey over, keeping which myth cards were already shown. */
+/** Starts the journey over, keeping which myth cards were already shown and the best score. */
 export function restart(): void {
-  Object.assign(progress, fresh(), { seenMyths: [...progress.seenMyths] });
+  Object.assign(progress, fresh(), { seenMyths: [...progress.seenMyths], bestDrops: progress.bestDrops });
   save();
 }

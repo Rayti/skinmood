@@ -12,6 +12,13 @@ Everything clients see is in Polish. No backend: progress stays in the browser.
     npm run check     # type check
     npm run build     # output in dist/
 
+## Drawings, movement and sound
+
+- `src/lib/faces.ts` draws Sylwia and the companions, `src/lib/art.ts` the salon, products and treatment pictures. They are SVG code, so there are no image files.
+- `src/ui/Backdrop.svelte` is the silk background; its colors per screen are in `TONES`.
+- `src/lib/sound.svelte.ts` makes the music and effects in the browser. They start on the first tap and every screen has a sound button. To start silent, change `stored() !== 'off'` to `stored() === 'on'`.
+- Phones set to "reduce motion" get still pictures.
+
 ## Edit content
 
 | File in `src/content/` | What it holds |
