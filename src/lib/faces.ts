@@ -70,7 +70,8 @@ function openEye(side: 1 | -1, look: Look, lid: boolean): string {
   const almond = 'M-13 3 C-9 -8 6 -11 14 -3 C10 7 -6 9.5 -13 3 Z';
   let s = `<defs><clipPath id="${id}"><path d="${almond}"/></clipPath>${lin(white, ['#e6d8d8', '#fff'], 0.45)}${rad(iris, [mix(look.iris, '#ffffff', 0.35), look.iris, mix(look.iris, '#000000', 0.5)])}</defs>`;
   s += `<path d="${almond}" fill="url(#${white})"/><g clip-path="url(#${id})">`;
-  s += `<g class="a-gaze"><g transform="scale(${side} 1)"><circle cx="${side}" cy="-1" r="8" fill="url(#${iris})"/><circle cx="${side}" cy="-1" r="3.8" fill="#170e12"/><circle cx="${side + 2.6}" cy="-4" r="2.3" fill="#fff"/><circle cx="${side - 2.8}" cy="2.4" r="1.1" fill="#fff" opacity=".8"/></g></g>`;
+  // The left eye is mirrored; undo that outside the gaze group, so both pupils look the same way.
+  s += `<g transform="scale(${side} 1)"><g class="a-gaze"><circle cx="${side}" cy="-1" r="8" fill="url(#${iris})"/><circle cx="${side}" cy="-1" r="3.8" fill="#170e12"/><circle cx="${side + 2.6}" cy="-4" r="2.3" fill="#fff"/><circle cx="${side - 2.8}" cy="2.4" r="1.1" fill="#fff" opacity=".8"/></g></g>`;
   if (lid) s += `<path d="M-16 -14 H18 V-2.6 C8 0.2 -4 1.4 -16 3 Z" fill="${mix(look.skin, look.shade, 0.55)}"/>`;
   s += '</g>';
   s += lid
