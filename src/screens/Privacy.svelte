@@ -7,6 +7,7 @@
   function clear() {
     restart();
     progress.seenMyths = [];
+    progress.bestDrops = 0;
     localStorage.removeItem('skinmood-v1');
     cleared = true;
   }
@@ -16,7 +17,7 @@
   <TopBar title="Prywatność" />
   <div class="pad">
     <p>Nie ma tu kont ani formularzy z Twoimi danymi.</p>
-    <p>Postęp w grze i nastrój są zapisane tylko w tym telefonie. Odpowiedzi z testu skóry nie są nigdzie wysyłane ani zapisywane.</p>
+    <p>Postęp w grze, nastrój i ustawienie dźwięku są zapisane tylko w tym telefonie. Odpowiedzi z testu skóry nie są nigdzie wysyłane ani zapisywane.</p>
     {#if config.goatcounter}
       <p>Liczymy anonimowo odwiedziny, ukończone pokoje i otwarte zabiegi (w tym nastrój przed i po grze oraz wybraną w teście część: brwi, rzęsy lub skórę) w usłudze GoatCounter. Nie używa ona plików cookie.</p>
     {/if}

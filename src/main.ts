@@ -8,7 +8,9 @@ import './app.css';
 import { mount } from 'svelte';
 import App from './App.svelte';
 import { startStats } from './lib/stats';
+import { startSound } from './lib/sound.svelte';
 
 startStats();
+startSound();
 
 export default mount(App, { target: document.getElementById('app')! });

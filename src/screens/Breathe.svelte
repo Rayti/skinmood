@@ -8,7 +8,7 @@
   const buddy = COMPANIONS.find((c) => c.id === progress.companion) ?? COMPANIONS[0];
 </script>
 
-<main class="screen fixed" style:background="#efc3c8">
+<main class="screen fixed">
   <Head id="relaks" title="Chwila spokoju" />
   <Breathing look={buddy.look} />
   <div class="foot"><button class="btn" onclick={() => go('ukladanka')}>Do ostatniej układanki</button></div>

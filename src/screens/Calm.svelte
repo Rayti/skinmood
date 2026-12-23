@@ -9,7 +9,7 @@
   let fact = $state(Math.floor(Math.random() * facts.length));
 </script>
 
-<main class="screen" style:background="#efc3c8">
+<main class="screen">
   <TopBar title="Chwila spokoju" />
   <Breathing look={buddy.look} />
   <div class="sheet">
