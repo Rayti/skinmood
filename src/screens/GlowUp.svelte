@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { portrait, dullness, sheen, star, bottle, mask, jar, FACE, COMPANIONS, C } from '../lib/art';
+  import { portrait, dullness, sheen, star, bottle, mask, jar, faceShape, COMPANIONS, C } from '../lib/art';
   import { lin, rad } from '../lib/paint';
   import { celebrate } from '../lib/celebrate';
   import { progress, complete } from '../lib/progress.svelte';
@@ -99,7 +99,7 @@
       <defs>
         {@html base.defs + moods.tired.defs + moods.calm.defs + moods.glow.defs}
         {@html lin('cream', ['#d9f0ea', '#a9d0c9', '#86bab0'], 0) + rad('aureole', ['#fffbe9', '#ffe7a6', '#ffe7a6'], [1, 0.7, 0])}
-        <clipPath id="skin"><path d={FACE} /></clipPath>
+        <clipPath id="skin"><path d={faceShape(buddy.look)} /></clipPath>
         <mask id="dull" maskUnits="userSpaceOnUse" x="-100" y="-110" width="200" height="280">{@html step > 0 ? '' : fill('#fff') + stroke(0, '#000')}</mask>
         <mask id="paste" maskUnits="userSpaceOnUse" x="-100" y="-110" width="200" height="280">{@html (step > 1 ? fill('#fff') : stroke(1, '#fff')) + HOLES + stroke(2, '#000')}</mask>
         <mask id="lit" maskUnits="userSpaceOnUse" x="-100" y="-110" width="200" height="280">{@html done ? fill('#fff') : stroke(2, '#fff')}</mask>
@@ -111,7 +111,7 @@
         <g mask="url(#lit)">{@html sheen(buddy.look.style === 'curls' ? 0.6 : 0.95)}</g>
         {#if !done}
           <g clip-path="url(#skin)"><g mask="url(#paste)">
-            <path d={FACE} fill="url(#cream)" /><path d="M-40 -34 C-20 -48 20 -48 40 -34 M-46 20 C-38 30 -32 40 -26 52 M46 20 C38 30 32 40 26 52 M-12 66 C-4 70 4 70 12 66" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55" />
+            <path d={faceShape(buddy.look)} fill="url(#cream)" /><path d="M-40 -34 C-20 -48 20 -48 40 -34 M-46 20 C-38 30 -32 40 -26 52 M46 20 C38 30 32 40 26 52 M-12 66 C-4 70 4 70 12 66" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55" />
           </g></g>
         {/if}
         {#key mood}<g class="mood">{@html moods[mood].features}</g>{/key}

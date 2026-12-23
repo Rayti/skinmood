@@ -91,7 +91,7 @@
 </main>
 
 <style>
-  .board { position: relative; width: calc(100% - 40px); max-width: 36vh; aspect-ratio: 350 / 444; margin: 0 auto 16px; background: linear-gradient(160deg, #5a4650, #2c2228); border-radius: 20px; box-shadow: 0 0 0 7px #fffaf5, 0 0 0 9px var(--gold), 0 18px 40px rgb(94 45 40 / 0.35); overflow: hidden; }
+  .board { position: relative; width: calc(100% - 40px); max-width: calc(48vh - 97px); aspect-ratio: 350 / 444; margin: 0 auto 16px; background: linear-gradient(160deg, #5a4650, #2c2228); border-radius: 20px; box-shadow: 0 0 0 7px #fffaf5, 0 0 0 9px var(--gold), 0 18px 40px rgb(94 45 40 / 0.35); overflow: hidden; }
   .board button { position: absolute; left: 0; top: 0; width: 33.333%; height: 33.333%; padding: 2.5px; border: 0; background: none; will-change: transform; transition: transform 0.3s cubic-bezier(0.3, 1.2, 0.5, 1); }
   .board button span { display: block; width: 100%; height: 100%; background: #efd9cf var(--picture) 0 0 / 300% 300%; border-radius: 11px; box-shadow: 0 3px 8px rgb(0 0 0 / 0.35); }
   .board .home span { outline: 2px solid var(--gold); outline-offset: -2px; }

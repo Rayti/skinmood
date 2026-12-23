@@ -68,44 +68,105 @@ const moon = (x: number, y: number, k = 1) => {
   return at(x, y, k, `<defs>${rad(g, ['#fff6d8', '#f3cf7d'], undefined, '40% 35% 70%')}</defs><path d="M8 -26 A27 27 0 1 0 26 14 A22 22 0 0 1 8 -26 Z" fill="url(#${g})"/>`);
 };
 
-/* The salon as a doll house, 350×450. Used on the map and in the puzzle. */
-function room(x: number, y: number, wall: string, art: string, light = ''): string {
-  const w = uid(), f = uid(), s = uid(), c = uid();
-  return `<g transform="translate(${x} ${y})"><defs>${lin(w, [pale(wall, 0.12), wall, dark(wall, 0.1)], 0)}${lin(f, ['#d9a88c', '#a87661'], 0)}${lin(s, ['#4a2430', '#4a2430'], 0, [0.2, 0])}<clipPath id="${c}"><rect width="171" height="140"/></clipPath></defs><g clip-path="url(#${c})"><rect width="171" height="140" fill="url(#${w})"/>` +
-    `<rect y="119" width="171" height="5" fill="#fff" opacity=".7"/><rect y="124" width="171" height="16" fill="url(#${f})"/>${line('M30 124 L22 140 M66 124 L62 140 M102 124 L104 140 M140 124 L148 140', '#8f5f4c', 1, 'opacity=".5"')}${art}<rect width="171" height="16" fill="url(#${s})"/>${light}</g></g>`;
+/* The salon as a doll house, 350×444. Used on the map and in the puzzle. */
+type Wall = 'panels' | 'stripes' | 'arches' | 'leaves' | 'plain';
+/** Wallpaper or panelling, so every room has a wall of its own. */
+function wallpaper(kind: Wall, wall: string): string {
+  const lite = pale(wall, 0.55), deep = dark(wall, 0.16);
+  const every = (step: number, from: number, f: (x: number) => string) => Array.from({ length: Math.ceil((171 - from) / step) }, (_, k) => f(from + k * step)).join('');
+  const wainscot = `<rect y="78" width="171" height="36" fill="${pale(wall, 0.42)}"/><rect y="76" width="171" height="3.4" fill="${pale(wall, 0.75)}"/><rect y="79.4" width="171" height="1.2" fill="${deep}" opacity=".5"/>` +
+    every(34.2, 4, (x) => `<rect x="${x + 0.8}" y="84.8" width="26.2" height="21" rx="1" fill="none" stroke="${deep}" stroke-width="1" opacity=".55"/><rect x="${x}" y="84" width="26.2" height="21" rx="1" fill="none" stroke="#fff" stroke-width="1"/>`);
+  if (kind === 'stripes') return every(17.1, 0, (x) => `<rect x="${x}" width="8.5" height="80" fill="${lite}" opacity=".38"/>`) + wainscot;
+  if (kind === 'panels') return every(57, 5, (x) => `<rect x="${x + 0.9}" y="24.9" width="47" height="80" rx="1.5" fill="none" stroke="${deep}" stroke-width="1.1" opacity=".5"/><rect x="${x}" y="24" width="47" height="80" rx="1.5" fill="${lite}" fill-opacity=".2" stroke="${lite}" stroke-width="1.2"/>`);
+  if (kind === 'arches') {
+    let d = '';
+    for (let r = 0; r < 7; r++) for (let k = 0; k < 11; k++) { const x = k * 18 + (r % 2) * 9 - 9, y = 26 + r * 13; d += `M${x} ${y}a9 11 0 0 1 18 0M${x + 4} ${y}a5 6.4 0 0 1 10 0`; }
+    return line(d, lite, 0.9, 'opacity=".6"');
+  }
+  if (kind === 'leaves') {
+    let d = '';
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 7; k++) { const x = k * 27 + (r % 2) * 13 + 5, y = 24 + r * 16; d += `M${x} ${y + 9}C${x - 6} ${y + 5} ${x - 5} ${y - 2} ${x} ${y - 6}C${x + 5} ${y - 2} ${x + 6} ${y + 5} ${x} ${y + 9}Z`; }
+    return `<path d="${d}" fill="${lite}" opacity=".45"/>${wainscot}`;
+  }
+  return '';
+}
+
+function room(x: number, y: number, wall: string, kind: Wall, art: string): string {
+  const w = uid(), f = uid(), s = uid(), c = uid(), g = uid(), e = uid();
+  // Boards run towards the viewer from one vanishing point
+  let boards = '', joints = '';
+  for (let k = -8; k <= 8; k++) boards += `M${(85.5 + k * 15).toFixed(1)} 114L${(85.5 + k * 23).toFixed(1)} 140`;
+  for (let k = -7; k < 8; k++) { const t = ((k * 37) & 7) / 8, m = 15 + t * 8; joints += `M${(85.5 + k * m).toFixed(1)} ${(114 + t * 26).toFixed(1)}h${m.toFixed(1)}`; }
+  return `<g transform="translate(${x} ${y})"><defs>${lin(w, [pale(wall, 0.2), wall, dark(wall, 0.08)], 0)}${lin(f, ['#c08e74', '#d9aa8c', '#b98468'], 0)}${lin(s, ['#4a2430', '#4a2430'], 0, [0.26, 0])}${lin(e, ['#4a2430', '#4a2430', '#4a2430', '#4a2430'], 1, [0.16, 0, 0, 0.16])}${rad(g, ['#fff3dc', '#fff3dc'], [0.55, 0])}<clipPath id="${c}"><rect width="171" height="140"/></clipPath></defs><g clip-path="url(#${c})">` +
+    `<rect width="171" height="114" fill="url(#${w})"/>${wallpaper(kind, wall)}<rect y="114" width="171" height="26" fill="url(#${f})"/>${line(boards, '#8f5f4c', 0.8, 'opacity=".5"')}${line(joints, '#8f5f4c', 0.7, 'opacity=".4"')}<ellipse cx="85" cy="126" rx="66" ry="10" fill="url(#${g})"/>` +
+    `<rect y="107" width="171" height="7" fill="#fffaf6"/><rect y="108.6" width="171" height=".8" fill="#dcc3b8"/><rect y="114" width="171" height="2.6" fill="#4a2430" opacity=".2"/>${art}` +
+    `<rect width="171" height="5" fill="#fffaf6"/><rect y="5" width="171" height="1" fill="#dcc3b8"/><rect y="6" width="171" height="13" fill="url(#${s})"/><rect width="171" height="140" fill="url(#${e})"/></g></g>`;
 }
 const glowAt = (x: number, y: number, r: number, c = '#fff1c4', o = 0.8) => {
   const g = uid();
   return `<defs>${rad(g, [c, c], [o, 0])}</defs><circle class="a-glow" cx="${x}" cy="${y}" r="${r}" fill="url(#${g})"/>`;
 };
+/** Light falling from a lamp: a soft cone and a pool on the floor. */
+const beam = (x: number, y: number, half: number, spread: number, low = 124) => {
+  const g = uid();
+  return `<defs>${lin(g, ['#fff0bf', '#fff0bf'], 0, [0.62, 0])}</defs><g class="a-glow"><path d="M${x - half} ${y} H${x + half} L${x + spread} ${low} H${x - spread} Z" fill="url(#${g})"/></g>${glowAt(x, y + 4, half * 1.9, '#fff0bf', 0.7)}`;
+};
+/** Soft shadow where something touches the floor. */
+const ground = (x: number, y: number, rx: number, ry = 3.4) => {
+  const g = uid();
+  return `<defs>${rad(g, ['#3a1a20', '#3a1a20', '#3a1a20'], [0.5, 0.34, 0])}</defs><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${g})"/>`;
+};
+const rug = (x: number, y: number, rx: number, c: string) =>
+  `<ellipse cx="${x}" cy="${y + 0.9}" rx="${rx}" ry="8.4" fill="#4a2430" opacity=".22"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="8.2" fill="${c}"/><ellipse cx="${x}" cy="${y}" rx="${rx - 5}" ry="6.4" fill="none" stroke="#fff" stroke-width="1" opacity=".75"/><ellipse cx="${x}" cy="${y}" rx="${rx - 12}" ry="4.4" fill="${pale(c, 0.35)}"/>`;
 const frame = (x: number, y: number, w: number, h: number, inner: string) =>
-  `<g transform="translate(${x} ${y})"><rect x="1.5" y="2.5" width="${w}" height="${h}" rx="2" fill="#4a2430" opacity=".18"/><rect width="${w}" height="${h}" rx="2" fill="#fffaf6" stroke="#d1a146" stroke-width="1.6"/>${inner}</g>`;
+  `<g transform="translate(${x} ${y})"><rect x="1.4" y="3" width="${w}" height="${h}" rx="2" fill="#4a2430" opacity=".2"/><rect width="${w}" height="${h}" rx="1.6" fill="#c08f36"/><rect x=".8" y=".8" width="${w - 1.6}" height="${h - 1.6}" rx="1" fill="#f3d48c"/><rect x="1.8" y="1.8" width="${w - 3.6}" height="${h - 3.6}" fill="#fffaf6"/>${inner}</g>`;
 
 export function building(): string {
-  const id = [0, 1, 2, 3, 4, 5, 6, 7].map(uid);
-  const defs = `<defs>${lin(id[0], ['#fffaf7', '#ecd2c7'], 0)}${lin(id[1], ['#5b8f88', '#2f5753'], 0)}${lin(id[2], ['#f0ad9f', '#c9705f'], 0)}${lin(id[3], ['#fbe1a5', '#d9a84a'], 0)}${lin(id[4], ['#dcaa8e', '#a8745c'], 0)}${lin(id[5], ['#fdf3e2', '#fbdca2', '#f4b8a6'], 0)}${lin(id[6], ['#e9f6f8', '#a9cfdb'], 0)}${lin(id[7], ['#ffffff', '#ffffff'], 0.6, [0.55, 0])}</defs>`;
-  const lamp = (x: number, len: number) => `${line(`M${x} 0 V${len}`, C.ink, 1.6)}<path d="M${x - 15} ${len + 14} C${x - 14} ${len - 4} ${x + 14} ${len - 4} ${x + 15} ${len + 14} Z" fill="url(#${id[3]})"/><ellipse cx="${x}" cy="${len + 14}" rx="15" ry="2.6" fill="#fff6d8"/>`;
+  const id = Array.from({ length: 12 }, uid);
+  const [cream, teal, coral, brass, wood, dusk, sky, glare, metal, linen, air, noon] = id;
+  const defs = `<defs>${lin(cream, ['#fffaf7', '#ecd2c7'], 0)}${lin(teal, ['#69a098', '#3d6a66', '#28504c'], 0)}${lin(coral, ['#f6bdb0', '#e8998b', '#c26a5b'], 0)}${lin(brass, ['#fff0c4', '#e9c06a', '#b98a34'], 0)}${lin(wood, ['#e6b99c', '#b07c62'], 0)}${lin(dusk, ['#fdf3e2', '#fbdca2', '#f4b8a6'], 0)}${lin(sky, ['#e9f6f8', '#a9cfdb'], 0)}${lin(glare, ['#ffffff', '#ffffff'], 0.6, [0.6, 0])}${lin(metal, ['#8f6a22', '#f5d98f', '#a87a28'], 1)}${lin(linen, ['#ffffff', '#f1ded5'], 0)}${lin(air, ['#bfe0ec', '#dcebea', '#fbe3c4'], 0, [1, 0.9, 0])}${rad(noon, ['#fff9e0', '#ffe08a', '#f6c25c'], undefined, '40% 36% 70%')}</defs>`;
+  const legs = (d: string, w = 2.6) => line(d, '#8f6a22', w) + line(d, '#e9c06a', w * 0.45);
+  const lamp = (x: number, len: number) => `${line(`M${x} 5 V${len}`, C.ink, 1.1)}<rect x="${x - 2.4}" y="${len - 3}" width="4.8" height="4" rx="1" fill="url(#${metal})"/><path d="M${x - 15} ${len + 14} C${x - 14} ${len - 4} ${x + 14} ${len - 4} ${x + 15} ${len + 14} Z" fill="url(#${brass})"/>${line(`M${x - 9} ${len + 9} C${x - 8} ${len + 4} ${x - 5} ${len + 2} ${x - 2} ${len + 1.4}`, '#fff', 1.4, 'opacity=".7"')}<ellipse cx="${x}" cy="${len + 14}" rx="15" ry="2.6" fill="#fffae6"/><ellipse cx="${x}" cy="${len + 14.4}" rx="5" ry="1.6" fill="#fff"/>`;
+  const curtain = (x: number, side: 1 | -1, low: number) => `<g transform="translate(${x} 0) scale(${side} 1)"><path d="M0 25 H18 C17 48 12 62 2 ${low - 20} C5 ${low - 12} 5 ${low - 6} 6 ${low} H-3 C-2 60 -2 44 0 25 Z" fill="url(#${coral})"/>${line(`M4.4 26 C4 48 2.4 64 0.6 ${low - 21} M9 26 C8.4 46 6 60 1.4 ${low - 21} M13.6 26 C13 44 9.6 58 2 ${low - 21} M1 ${low - 18} L1.6 ${low - 1}`, '#a9503f', 0.9, 'opacity=".5"')}${line(`M6.6 26 C6 46 4 62 1 ${low - 21}`, '#fff', 0.9, 'opacity=".5"')}<path d="M-2.4 ${low - 22} L4 ${low - 20.6} L3.6 ${low - 17.6} L-2.2 ${low - 18.4} Z" fill="url(#${metal})"/></g>`;
 
-  const reception = frame(16, 40, 34, 40, `<path d="${STAR}" transform="translate(17 20) scale(.55)" fill="#d1a146"/>`) +
-    `<ellipse cx="78" cy="124" rx="58" ry="4" fill="#4a2430" opacity=".22"/><path d="M26 82 H128 V120 C128 124 26 124 26 120 Z" fill="url(#${id[0]})"/>${[38, 50, 62, 74, 86, 98, 110, 122].map((x) => line(`M${x} 86 V121`, '#dbb8aa', 2)).join('')}<rect x="20" y="75" width="114" height="8" rx="3" fill="${C.ink}"/>` +
-    bottle(42, 64, 0.42, C.coral) + jar(60, 66, 0.4, C.aqua) + `<path d="M98 75 L102 58 H122 L118 75 Z" fill="#4a3f45"/>` + line('M108 66 H113', '#fff', 1.4) + plant(151, 105, 0.5);
-  const consult = `<path d="M18 28 H74 V84 H18 Z" fill="url(#${id[6]})" stroke="#fff" stroke-width="4"/>${line('M46 28 V84 M18 56 H74', '#fff', 2.6)}<path d="M20 30 H44 L22 54 Z" fill="url(#${id[7]})"/>` +
-    `<path d="M10 24 H26 C28 50 24 70 13 88 H10 Z M82 24 H66 C64 50 68 70 79 88 H82 Z" fill="url(#${id[2]})" opacity=".9"/>${line('M6 24 H86', '#d1a146', 2.4)}` + frame(108, 30, 46, 34, line('M8 10 H36 M8 17 H30', C.coral, 2.6) + line('M8 25 H22', C.teal, 2.6)) +
-    `<ellipse cx="87" cy="126" rx="68" ry="4.5" fill="#4a2430" opacity=".22"/><path d="M22 84 C22 74 50 74 50 84 V104 H58 V118 H22 Z M152 84 C152 74 124 74 124 84 V104 H116 V118 H152 Z" fill="url(#${id[1]})"/>${line('M27 118 V125 M53 118 V125 M147 118 V125 M121 118 V125', '#b98a3a', 2.6)}<ellipse cx="87" cy="95" rx="22" ry="3.8" fill="url(#${id[0]})"/>${line('M87 98 V122 M78 124 H96', '#c9a08c', 3)}` + `<path d="M80 91 C80 86 90 86 90 91 Z" fill="${C.coral}"/>`;
-  const cabinet = `<circle cx="40" cy="52" r="24" fill="#fff" stroke="#d1a146" stroke-width="2.4"/><circle cx="40" cy="52" r="20" fill="url(#${id[6]})"/><path d="M27 58 L48 36 M33 64 L55 42" stroke="#fff" stroke-width="3" opacity=".7"/>` +
-    `<ellipse cx="84" cy="126" rx="70" ry="4.5" fill="#4a2430" opacity=".22"/><path d="M22 92 C22 82 34 80 44 84 L142 90 C150 90 150 103 142 103 H30 C24 103 22 98 22 92 Z" fill="url(#${id[0]})"/><path d="M58 87 C80 76 112 82 140 90 C146 92 146 98 140 99 H62 Z" fill="url(#${id[2]})" opacity=".85"/><rect x="24" y="78" width="26" height="11" rx="5.5" fill="#fff"/>${line('M44 103 L38 125 M126 103 L132 125', '#b98a3a', 3.4)}` +
-    `${line('M150 124 V44 C150 26 132 22 122 32', C.ink, 2.6)}<path d="M108 40 C108 26 132 22 136 34 Z" fill="url(#${id[3]})"/>${glowAt(118, 48, 34)}`;
-  const things = [[36, 42, 'j', C.coral], [66, 40, 'b', C.teal], [96, 42, 'j', C.aqua], [124, 40, 'b', C.coral], [42, 92, 'b', C.sun], [72, 94, 'j', C.teal], [102, 92, 'b', C.aqua], [132, 94, 'j', C.sun]] as const;
-  const shelf = [57, 109].map((y) => `<rect x="14" y="${y}" width="143" height="6" rx="2" fill="url(#${id[4]})"/><rect x="18" y="${y + 6}" width="135" height="4" fill="#4a2430" opacity=".13"/>${line(`M26 ${y + 6} V${y + 13} M145 ${y + 6} V${y + 13}`, '#b98a3a', 2.6)}`).join('') +
-    things.map(([x, y, t, c]) => (t === 'j' ? jar(x, y, 0.62, c) : bottle(x, y + 2, 0.6, c))).join('') + star(150, 40, 0.3, '#fff') + star(18, 88, 0.26, '#fff');
-  const lounge = `<path d="M20 34 C20 14 74 14 74 34 V88 H20 Z" fill="url(#${id[5]})" stroke="#fff" stroke-width="4"/><circle cx="47" cy="52" r="10" fill="#fff6d8"/><path d="M22 74 C34 64 46 76 58 68 C66 64 70 68 72 70 V86 H22 Z" fill="#8fb3a4"/>${line('M47 20 V88', '#fff', 2.2)}` +
-    `<ellipse cx="96" cy="126" rx="62" ry="4.5" fill="#4a2430" opacity=".22"/><path d="M40 82 C36 66 62 62 68 80 L74 96 L146 98 C154 98 154 112 146 112 H50 C42 112 42 92 40 82 Z" fill="url(#${id[2]})"/><path d="M58 84 C64 76 80 82 80 94 H64 Z" fill="${C.sun}"/>${line('M54 112 L50 125 M140 112 L144 125', '#b98a3a', 3)}` + lamp(122, 26) + glowAt(122, 46, 36) + plant(20, 108, 0.42) +
-    `<rect x="152" y="112" width="8" height="12" rx="2" fill="#fff"/><g class="a-flame"><path d="M156 112 C152 107 155 104 156 100 C157 104 160 107 156 112 Z" fill="#ffb03b"/></g>`;
-  const terrace = `<rect width="171" height="124" fill="url(#${id[6]})"/>${glowAt(132, 36, 38, '#ffe9a8', 0.95)}<circle cx="132" cy="36" r="14" fill="url(#${id[3]})"/>${cloud(66, 48, 0.62, 0)}${cloud(120, 66, 0.44, 7, '#fff', 0.75)}<path d="M0 100 C30 78 60 90 88 84 C120 74 148 88 171 80 V124 H0 Z" fill="#9cc3ae"/><path d="M0 110 C40 94 80 106 120 98 C144 94 160 100 171 98 V124 H0 Z" fill="#7dac95"/>` +
-    [8, 24, 40, 56, 72, 88, 104, 120, 136, 152, 168].map((x) => line(`M${x} 94 V124`, '#fffaf6', 2.6)).join('') + `<rect y="90" width="171" height="5.5" rx="2.6" fill="#fffaf6"/>` + plant(24, 104, 0.5) + plant(150, 108, 0.38) +
-    `<path d="M0 8 C20 22 40 22 57 8 C76 22 96 22 114 8 C132 22 152 22 171 8" fill="none" stroke="#7a5b52" stroke-width="1.2"/>${[14, 28, 44, 72, 86, 100, 128, 143, 157].map((x, i) => moving('twinkle', i * 0.6, `<circle cx="${x}" cy="19" r="2.6" fill="#ffd978"/>`)).join('')}`;
-  return defs + room(4, 4, '#cfe3ea', terrace) + room(175, 4, '#efc3c8', lounge) + room(4, 152, '#f2ddb4', shelf) +
-    room(175, 152, '#bcd6cf', cabinet) + room(4, 300, '#f3c4b8', reception + lamp(77, 16) + glowAt(77, 36, 36)) + room(175, 300, '#d5daea', consult + lamp(96, 8));
+  const slats = [31, 41, 51, 61, 71, 81, 91, 101, 111, 121];
+  const reception = frame(18, 25, 25, 31, `<path d="${STAR}" transform="translate(12.5 16) scale(.38)" fill="#d1a146"/>`) + frame(118, 34, 30, 24, `<path d="M4 20 C8 10 12 12 15 15 C18 9 23 10 26 20 Z" fill="${C.aqua}"/><circle cx="20" cy="8" r="2.6" fill="${C.coral}"/>`) + beam(78, 32, 14, 46, 78) +
+    ground(78, 127, 62) + `<path d="M26 84 H130 V121 C130 127 26 127 26 121 Z" fill="url(#${cream})"/>${slats.map((x) => `<rect x="${x}" y="87" width="6.4" height="${35.6 + Math.sin(((x - 26) / 104) * 3.14) * 2}" rx="3" fill="url(#${linen})" stroke="#dbb8aa" stroke-width=".7"/>`).join('')}<path d="M26 121 C26 127 130 127 130 121 V123.6 C130 129.4 26 129.4 26 123.6 Z" fill="url(#${metal})"/><path d="M26 83 H130 V87 H26 Z" fill="#4a2430" opacity=".18"/><rect x="20" y="75" width="116" height="8.4" rx="2.4" fill="#fff"/><rect x="20" y="80" width="116" height="3.4" rx="1.7" fill="#e5cbc0"/>${line('M34 77.4 C44 76 48 79 58 77.6 M84 78 C96 76.4 104 79.4 118 77.6', '#d8c3bd', 0.7)}` +
+    `<path d="M96 75 L99 58.6 C99.2 57.4 100 57 101 57 H121 C122 57 122.6 57.8 122.4 58.8 L119.6 75 Z" fill="#5f545a"/><path d="M98 75 L101 59 H120.6 L118 75 Z" fill="#483e44"/><path d="${STAR}" transform="translate(109.6 67) scale(.13)" fill="#fff"/><rect x="92" y="74" width="30" height="1.8" rx=".9" fill="#8b7f86"/>` +
+    jar(36, 66.2, 0.36, C.aqua) + bottle(53, 64, 0.38, C.coral) + `<path d="M70 75 C70 70 82 70 82 75 Z" fill="url(#${metal})"/><circle cx="76" cy="70.2" r="1.3" fill="#8f6a22"/>` + ground(152, 128, 17, 2.8) + plant(152, 109, 0.48);
+
+  const chair = (x: number, side: 1 | -1) => `${ground(x, 128, 25, 3)}<g transform="translate(${x} 0) scale(${side} 1)">${legs('M-13 118 L-15 128 M13 118 L15 128')}<path d="M-19 84 C-19 70 9 70 9 86 L11 106 H-17 Z" fill="url(#${teal})"/>${line('M-10 79 C-10 88 -9 96 -8 103 M0 79 C0 88 1 96 2 103', '#1f423f', 0.9, 'opacity=".5"')}${line('M-15.6 82 C-14 75.6 -3 74 2 77', '#fff', 1.2, 'opacity=".4"')}<path d="M-14 101 H15 C20 101 20 111 15 111 H-14 Z" fill="${pale(C.teal, 0.28)}"/><path d="M-21 97 C-21 91 -11 91 -11 97 L-10 109 H18 C21 109 21 120 17 120 H-17 C-21 120 -21 112 -21 97 Z" fill="url(#${teal})"/>${line('M-17.6 96 C-17 94 -14 94 -13.6 96', '#fff', 1, 'opacity=".45"')}<path d="M-7 90 L6 87.4 L8.4 100 L-5 102.6 Z" fill="url(#${side === 1 ? brass : coral})"/></g>`;
+  const consult = `<path d="M18 27 H74 V86 H18 Z" fill="url(#${sky})"/><path d="M18 74 C30 64 40 72 50 68 C60 64 68 68 74 66 V86 H18 Z" fill="#9cc3ae"/><path d="M20 28 H44 L20 58 Z" fill="url(#${glare})"/><path d="M18 27 H74 V86 H18 Z M46 27 V86 M18 56 H74" fill="none" stroke="#fffaf6" stroke-width="3.4"/><rect x="13" y="85" width="66" height="3.6" rx="1" fill="#fffaf6"/><rect x="15" y="88.6" width="62" height="1.6" fill="#4a2430" opacity=".18"/>` +
+    legs('M6 24 H86', 2.6) + '<circle cx="5.6" cy="24" r="2.4" fill="#c08f36"/><circle cx="86.4" cy="24" r="2.4" fill="#c08f36"/>' + curtain(12, 1, 110) + curtain(80, -1, 110) +
+    frame(122, 32, 38, 30, line('M7 9 H29 M7 15 H24', C.coral, 2) + line('M7 21.4 H18', C.teal, 2) + `<path d="${STAR}" transform="translate(29 20) scale(.17)" fill="#d1a146"/>`) + beam(104, 32, 14, 38, 100) + lamp(104, 18) +
+    rug(87, 128, 62, '#e7b4ab') + chair(37, 1) + chair(137, -1) + ground(87, 129, 13, 2.2) + legs('M87 101 V126', 3) + `<path d="M77 129 C79 125.4 95 125.4 97 129 Z" fill="url(#${metal})"/><path d="M65 99 C65 103.4 109 103.4 109 99 Z" fill="#d9bcb0"/><ellipse cx="87" cy="99" rx="22" ry="3.4" fill="#fff"/><path d="M74 93 H83 C83 99 81.6 99.4 78.5 99.4 C75.4 99.4 74 99 74 93 Z" fill="url(#${coral})"/>${line('M83 94.6 C86 94.4 86 97.6 82.4 97.6', C.coral, 1.1)}<path d="M92 99.6 L94 90 H102 L100.4 99.6 Z" fill="url(#${linen})" stroke="#dcc3b8" stroke-width=".5"/>`;
+
+  const cabinet = `<circle cx="41.5" cy="50.5" r="23" fill="#4a2430" opacity=".16"/><circle cx="40" cy="48" r="23" fill="url(#${metal})"/><circle cx="40" cy="48" r="20.6" fill="url(#${sky})"/><path d="M25 54 L46 28.6 H52 L28 60 Z M33 65 L58 38 L59.6 42 L37 67 Z" fill="#fff" opacity=".55"/><circle cx="40" cy="48" r="20.6" fill="none" stroke="#7a5a1e" stroke-width=".8" opacity=".6"/>` +
+    `<rect x="78" y="52" width="26" height="2.6" rx="1" fill="url(#${wood})"/>${bottle(84, 45, 0.22, C.coral)}${jar(96, 47, 0.2, C.sun)}` + beam(118, 48, 13, 40, 90) + ground(86, 129, 74) +
+    legs('M42 106 L36 128 M130 106 L136 128', 3.4) + line('M40 117 H132', '#c08f36', 1.6) + `<path d="M20 92 C20 82 32 80 44 84 L144 91 C152 92 152 107 144 107 H30 C22 107 20 100 20 92 Z" fill="url(#${cream})"/>${line('M24 100 H148', '#d3b1a4', 0.8)}<path d="M22 86 C22 76 52 76 53 84 C53 91 24 93 22 86 Z" fill="url(#${linen})"/>${line('M27 85 C33 81 42 81 48 83', '#e0c9bf', 0.9)}` +
+    `<path d="M58 86 C76 74 90 84 104 81 C120 78 136 84 146 91 C151 95 150 108 144 111 C120 107 92 112 62 109 C60 102 60 94 58 86 Z" fill="url(#${coral})"/>${line('M72 84 C80 92 82 100 80 108 M98 82 C106 90 110 98 108 107 M122 83 C128 90 132 98 132 107', '#a9503f', 1, 'opacity=".38"')}${line('M64 86 C78 78 90 87 104 84 C118 81 130 85 140 90', '#fff', 1.2, 'opacity=".5"')}<path d="M58 86 C62 83 66 81 70 80 C68 90 70 100 72 109.4 L62 109 C60 102 60 94 58 86 Z" fill="#fff6f0" opacity=".85"/>` +
+    line('M157 127 V46 C157 24 134 20 124 32', '#2d2529', 2.6) + line('M156.4 124 V46', '#8b7f86', 0.7) + '<ellipse cx="157" cy="127.6" rx="9" ry="2.2" fill="#2d2529"/>' + `<path d="M103 45 C102 28 130 25 134 40 Z" fill="url(#${brass})"/><path d="M103 45 C112 48.6 128 46 134 40 C126 40 112 41.4 103 45 Z" fill="#fffae6"/>`;
+
+  const things = [[34, 'j', C.coral], [62, 'b', C.teal], [90, 'j', C.aqua], [117, 'b', C.coral], [40, 'b', C.sun], [68, 'j', C.teal], [97, 'b', C.aqua], [125, 'j', C.sun]] as const;
+  const niche = (y: number) => { const g = uid(); return `<defs>${lin(g, ['#fff0bf', '#fff0bf'], 0, [0.9, 0.1])}</defs><rect x="12" y="${y}" width="147" height="45" fill="#e6c792"/><g class="a-glow"><rect x="12" y="${y}" width="147" height="45" fill="url(#${g})"/></g>`; };
+  const shelf = ground(85, 129, 88) + `<path d="M6 17 C6 13 8 11 12 11 H159 C163 11 165 13 165 17 V128 H6 Z" fill="url(#${wood})"/><rect x="9" y="14" width="153" height="111" fill="#a06d55"/>${niche(15.5)}${niche(64.5)}` +
+    things.map(([x, t, c], i) => { const y = i < 4 ? 60.5 : 109.5; return ground(x, y - 0.6, t === 'j' ? 15 : 11, 1.8) + (t === 'j' ? jar(x, y - 12.9, 0.53, c) : bottle(x, y - 12.6, 0.47, c)); }).join('') + plant(147, 47, 0.32) + star(147, 84, 0.26, '#fff') + star(18, 74, 0.2, '#fff') +
+    [60.5, 109.5].map((y) => `<rect x="9" y="${y}" width="153" height="4" fill="#f3cdb2"/><rect x="9" y="${y + 3}" width="153" height="1.4" fill="#8f5f4c"/>`).join('') + `<rect x="12" y="114" width="72" height="11" rx="1" fill="url(#${wood})"/><rect x="87" y="114" width="72" height="11" rx="1" fill="url(#${wood})"/><rect x="42" y="118" width="12" height="2.2" rx="1.1" fill="url(#${metal})"/><rect x="117" y="118" width="12" height="2.2" rx="1.1" fill="url(#${metal})"/>`;
+
+  const lounge = `<path d="M18 38 C18 12 74 12 74 38 V90 H18 Z" fill="url(#${dusk})"/><circle cx="50" cy="50" r="17" fill="#fff6d8" opacity=".4"/><circle cx="50" cy="50" r="9.5" fill="#fff9e4"/><path d="M18 70 C28 60 38 70 50 64 C60 59 68 62 74 64 V90 H18 Z" fill="#a9c6b2"/><path d="M18 80 C32 70 44 80 56 74 C64 71 70 74 74 75 V90 H18 Z" fill="#7dac95"/><path d="M18 38 C18 12 74 12 74 38 V90 H18 Z M46 18.6 V90 M18 52 H74" fill="none" stroke="#fffaf6" stroke-width="3.2"/><rect x="13" y="89" width="66" height="3.8" rx="1" fill="#fffaf6"/>` +
+    beam(126, 38, 14, 44, 104) + lamp(126, 24) + rug(88, 129, 64, '#a9cdc5') + ground(94, 128, 60) + legs('M50 118 L47 128 M142 118 L145 128', 3) +
+    `<path d="M50 76 C62 70 130 70 142 76 C146 78 146 98 144 104 H48 C46 98 46 78 50 76 Z" fill="url(#${coral})"/>${line('M96 74 V100', '#a9503f', 0.9, 'opacity=".5"')}${line('M54 78 C66 73.6 126 73.6 138 78', '#fff', 1.2, 'opacity=".5"')}<rect x="48" y="98" width="48" height="12" rx="4" fill="#f3b3a6"/><rect x="96" y="98" width="48" height="12" rx="4" fill="#f3b3a6"/>${line('M52 100.4 H90 M100 100.4 H140', '#fff', 1, 'opacity=".55"')}` +
+    `<path d="M38 92 C38 84 52 84 52 92 V108 H140 V92 C140 84 154 84 154 92 V114 C154 119 150 120 146 120 H46 C42 120 38 119 38 114 Z" fill="url(#${coral})"/>${line('M41.6 91 C42 87.6 47.6 87.6 48.4 90 M143.6 90 C144.4 87.6 150 87.6 150.4 91', '#fff', 1, 'opacity=".5"')}<path d="M55 80 L72 77 L75 95 L58 98 Z" fill="url(#${brass})"/><path d="M118 78 L135 80 L133 98 L116 95.6 Z" fill="url(#${teal})"/>${line('M61 82 L69 93 M68.6 80.6 L62.4 94', '#fff', 0.9, 'opacity=".5"')}<path d="M86 97.6 C92 96 106 96.4 112 97.6 L115 113 C106 115 92 115 84 113 Z" fill="url(#${linen})"/>${line('M85 111 L86 116 M90 112 L90.6 117 M95 112 V117 M100 112.4 V117 M105 112 V117 M110 112 L109.6 117 M114 111 L113.4 116', '#f1ded5', 1)}` +
+    ground(16, 128, 14, 2.6) + plant(16, 109, 0.46) + ground(163, 129, 8, 1.8) + `<rect x="158.6" y="116" width="9" height="12.4" rx="1.6" fill="url(#${linen})"/><rect x="158.6" y="120" width="9" height="4" fill="${C.coral}" opacity=".7"/>` + glowAt(163, 110, 13, '#ffcf6b', 0.8) + `<g class="a-flame"><path d="M163 116 C159.4 111.6 162 108.4 163 104.6 C164 108.4 166.6 111.6 163 116 Z" fill="#ffb03b"/><path d="M163 115.6 C161.4 113.4 162.6 111.6 163 110 C163.4 111.6 164.6 113.4 163 115.6 Z" fill="#fff6d8"/></g>`;
+
+  const terrace = `<rect width="171" height="114" fill="url(#${dusk})"/><rect width="171" height="114" fill="url(#${air})"/>${glowAt(128, 44, 42, '#ffe9a8', 0.95)}<circle cx="128" cy="44" r="13" fill="url(#${noon})"/>${cloud(52, 46, 0.62, 0)}${cloud(116, 64, 0.42, 7, '#fff', 0.8)}<path d="M0 88 C22 72 40 80 58 76 C84 68 104 78 126 70 C146 64 160 70 171 68 V114 H0 Z" fill="#b9d3c6"/><path d="M0 98 C30 80 60 92 88 86 C120 78 148 90 171 82 V114 H0 Z" fill="#93bda6"/><path d="M0 106 C40 92 80 104 120 96 C144 92 160 98 171 96 V116 H0 Z" fill="#6f9f88"/>` +
+    `<rect y="114" width="171" height="26" fill="url(#${wood})"/>${line('M0 119 H171 M0 125 H171 M0 132.4 H171', '#8f5f4c', 0.9, 'opacity=".5"')}<rect y="114" width="171" height="3" fill="#4a2430" opacity=".18"/>` +
+    [6, 18, 30, 42, 54, 66, 78, 90, 102, 114, 126, 138, 150, 162].map((x) => `<rect x="${x}" y="92" width="2.8" height="24" fill="#fffaf6"/><rect x="${x + 1.9}" y="92" width=".9" height="24" fill="#d9c3b9"/>`).join('') + `<rect y="88" width="171" height="5" rx="1" fill="#fffaf6"/><rect y="92" width="171" height="1.4" fill="#d9c3b9"/><rect y="112" width="171" height="3.4" fill="#fffaf6"/>` +
+    ground(86, 131, 42, 4) + legs('M68 114 L64 130 M104 114 L108 130', 2.6) + `<path d="M60 84 C60 74 112 74 112 84 L110 106 H62 Z" fill="url(#${linen})"/>${line('M70 79 V104 M80 77.4 V104 M92 77.4 V104 M102 79 V104', '#dfc6bb', 1)}<path d="M56 104 H116 C120 104 120 114 116 114 H56 C52 114 52 104 56 104 Z" fill="url(#${teal})"/>${line('M58 106 H112', '#fff', 1, 'opacity=".4"')}<path d="M66 88 L80 86 L82 103 L67 104 Z" fill="url(#${coral})"/>` +
+    ground(22, 129, 19, 3) + plant(22, 106, 0.55) + ground(150, 129, 17, 3) + plant(150, 108, 0.48) +
+    `<path d="M0 10 C20 25 40 25 57 10 C76 25 96 25 114 10 C132 25 152 25 171 10" fill="none" stroke="#7a5b52" stroke-width="1"/>${[14, 28, 44, 72, 86, 100, 128, 143, 157].map((x, i) => moving('twinkle', i * 0.6, `<circle cx="${x}" cy="22" r="6" fill="#ffe39a" opacity=".35"/><circle cx="${x}" cy="22" r="2.5" fill="#fff3c4"/><rect x="${x - 1}" y="17.6" width="2" height="2.6" fill="#7a5b52"/>`)).join('')}`;
+  return defs + room(4, 4, '#cfe3ea', 'plain', terrace) + room(175, 4, '#efc3c8', 'arches', lounge) + room(4, 152, '#f2ddb4', 'plain', shelf) +
+    room(175, 152, '#bcd6cf', 'leaves', cabinet) + room(4, 300, '#f3c4b8', 'stripes', reception + lamp(78, 18)) + room(175, 300, '#d5daea', 'panels', consult);
 }
 
 /* Treatment pictures, 334×190. */
@@ -135,9 +196,11 @@ function eye(brow: 'soft' | 'sharp' | 'comb', lash: number, bg = '#f1c3b7'): str
 }
 
 function bed(extra: string): string {
-  const w = uid(), b = uid(), f = uid(), t = uid();
-  return `<defs>${lin(w, ['#dcebe6', '#a9cbc2'], 0)}${lin(b, ['#fff', '#ead3c9'], 0)}${lin(f, ['#d9a88c', '#a87661'], 0)}${lin(t, ['#f3b5a8', '#d17f70'], 0)}</defs><rect width="334" height="190" fill="url(#${w})"/><circle cx="116" cy="74" r="66" fill="#fff" opacity=".35"/><rect y="164" width="334" height="26" fill="url(#${f})"/>${plant(26, 134, 0.7)}<ellipse cx="172" cy="172" rx="130" ry="6" fill="#4a2430" opacity=".2"/>` +
-    line('M84 146 V170 M262 146 V170', '#b98a3a', 6) + at(116, 74, 0.5, face('calm', COMPANIONS[0].look)) + `<rect x="48" y="118" width="244" height="30" rx="15" fill="url(#${b})"/><path d="M62 128 C100 108 230 112 280 120 C296 124 296 146 280 148 H70 C54 148 52 134 62 128 Z" fill="url(#${t})"/>${line('M78 134 C130 122 220 124 274 132', '#fff', 1.6, 'opacity=".5"')}${extra}`;
+  const [w, b, f, t, m] = [0, 1, 2, 3, 4].map(uid);
+  return `<defs>${lin(w, ['#d3e6e0', '#a9cbc2'], 0)}${lin(b, ['#ffffff', '#ead3c9'], 0)}${lin(f, ['#c08e74', '#dcae90'], 0)}${lin(t, ['#f6bdb0', '#e8998b', '#c26a5b'], 0)}${lin(m, ['#8f6a22', '#f5d98f', '#a87a28'], 1)}</defs><rect width="334" height="190" fill="url(#${w})"/>${at(0, -60, 1.96, wallpaper('leaves', '#bcd6cf'))}${glowAt(130, 60, 110, '#fff6dc', 0.75)}` +
+    `<rect y="150" width="334" height="14" fill="#fffaf6"/><rect y="153" width="334" height="1.4" fill="#dcc3b8"/><rect y="164" width="334" height="26" fill="url(#${f})"/><rect y="164" width="334" height="4" fill="#4a2430" opacity=".18"/>${line('M0 176 H334 M40 164 L30 176 M120 164 L116 176 M210 164 L214 176 M300 164 L310 176 M76 176 L66 190 M166 176 V190 M260 176 L268 190', '#8f5f4c', 1, 'opacity=".45"')}${ground(28, 178, 26, 4)}${plant(28, 142, 0.8)}${ground(176, 180, 134, 6)}` +
+    line('M88 146 L80 178 M262 146 L270 178', '#8f6a22', 6) + line('M87 146 L79 178 M261 146 L269 178', '#e9c06a', 2.4) + `<path d="M58 96 C54 76 82 70 116 72 C150 70 180 76 176 98 C178 122 56 122 58 96 Z" fill="url(#${b})"/>${line('M70 90 C76 82 84 80 92 80 M164 92 C158 84 150 81 142 80', '#dcc3b8', 1.6)}` + at(116, 72, 0.5, face('calm', COMPANIONS[0].look)) +
+    `<rect x="46" y="120" width="248" height="30" rx="14" fill="url(#${b})"/>${line('M56 138 H284', '#d3b1a4', 1.2)}<path d="M62 122 C100 104 150 116 190 110 C226 106 262 112 288 124 C298 132 298 150 286 154 C230 148 130 156 72 151 C62 146 58 130 62 122 Z" fill="url(#${t})"/>${line('M112 113 C124 124 126 138 122 151 M170 113 C184 124 190 138 186 150 M228 109 C240 120 248 136 246 150', '#a9503f', 1.6, 'opacity=".35"')}${line('M150 116 C176 116 196 109 222 110 C246 111 268 117 284 127', '#fff', 2, 'opacity=".5"')}<path d="M62 122 C100 104 134 112 160 113 C164 116 164 122 160 125 C128 124 98 122 64 137 C60 132 60 126 62 122 Z" fill="#fff6f0"/>${line('M66 133 C98 119 128 121 159 122', '#e6cfc5', 1.2)}${extra}`;
 }
 
 export function treatmentArt(id: string): string {
@@ -153,15 +216,15 @@ export function treatmentArt(id: string): string {
 
 /** Pictures for the Mit czy fakt cards, 220×130. */
 export function mythArt(id: string): string {
-  const crop = (art: string, box: string) => `<svg x="20" y="4" width="180" height="122" viewBox="${box}">${art}</svg>`;
+  const crop = (art: string, box: string) => { const c = uid(); return `<defs><clipPath id="${c}"><rect x="20" y="4" width="180" height="122" rx="16"/></clipPath></defs><g clip-path="url(#${c})"><svg x="20" y="4" width="180" height="122" viewBox="${box}">${art}</svg></g><rect x="20" y="4" width="180" height="122" rx="16" fill="none" stroke="#ecc27a" stroke-width="2"/>`; };
   const person = (i: number, mood: 'tired' | 'happy' | 'calm') => at(94, 58, 0.62, face(mood, COMPANIONS[i].look));
   const g = uid();
   switch (id) {
     case 'clouds': return `${glowAt(134, 48, 58, '#ffe39a', 0.9)}<circle cx="134" cy="48" r="27" fill="${C.sun}"/>${cloud(88, 78, 1.5, 0, '#b9c1da', 1)}${cloud(150, 96, 1.05, 6, '#d5daea', 1)}`;
     case 'oily': return person(3, 'happy') + moving('float', 0, drop(170, 40, 0.8, C.sun)) + moving('float', 1.5, drop(188, 80, 0.55, C.sun)) + star(34, 44, 0.7, C.gold);
     case 'both': return moving('float', 0, drop(80, 62, 2, C.sun)) + moving('float', 1.6, drop(142, 66, 2, '#4f8f98')) + star(184, 30, 0.6, C.gold);
-    case 'brow': return `<g>${crop(treatmentArt('henna'), '50 10 234 158')}</g>`;
-    case 'lash': return `<g>${crop(treatmentArt('lashes'), '60 20 234 158')}</g>`;
+    case 'brow': return `<g>${crop(treatmentArt('henna'), '50 4 246 167')}</g>`;
+    case 'lash': return `<g>${crop(treatmentArt('lashes'), '50 4 246 167')}</g>`;
     case 'scrub': return brush(108, 74, 1.5) + [[52, 40, 13], [70, 82, 9], [40, 74, 6], [166, 36, 11], [182, 76, 15], [160, 104, 7]].map(([x, y, r], i) => moving('float', i, `<circle cx="${x}" cy="${y}" r="${r}" fill="#eaf5f5" stroke="${C.aqua}" stroke-width="2"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.35}" r="${r * 0.22}" fill="#fff"/>`)).join('');
     case 'makeup': return `<defs>${glossy(g, C.gold)}</defs>${moon(168, 44, 1)}${star(120, 26, 0.4, C.gold)}${star(196, 88, 0.45, C.gold)}<rect x="60" y="74" width="34" height="48" rx="4" fill="${C.ink}"/><rect x="64" y="54" width="26" height="24" fill="url(#${g})"/><path d="M67 54 V28 C74 18 84 18 87 22 V54 Z" fill="#c4505a"/><path d="M70 50 V30" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>${mask(134, 92, 0.85)}`;
     case 'window': return `<rect x="52" y="8" width="108" height="112" rx="5" fill="#fff"/><rect x="60" y="16" width="92" height="96" fill="#bfe0ea"/>${glowAt(124, 44, 40, '#ffe39a', 1)}<circle cx="124" cy="44" r="16" fill="${C.sun}"/><path d="M116 56 L64 128 H132 Z" fill="#ffe39a" opacity=".5" class="a-glow"/>${line('M106 16 V112 M60 64 H152', '#fff', 5)}<path d="M50 6 H72 C76 44 70 84 52 122 Z M162 6 H140 C136 44 142 84 160 122 Z" fill="${C.coral}"/>`;

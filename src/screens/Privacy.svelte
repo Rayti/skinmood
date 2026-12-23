@@ -1,6 +1,7 @@
 <script lang="ts">
   import { restart, progress } from '../lib/progress.svelte';
   import config from '../content/config.json';
+  import { host } from '../lib/art';
   import TopBar from '../ui/TopBar.svelte';
 
   let cleared = $state(false);
@@ -23,4 +24,9 @@
     {/if}
     <button class="btn" onclick={clear} disabled={cleared}>{cleared ? 'Usunięto' : 'Usuń zapisany postęp'}</button>
   </div>
+  <svg class="host" viewBox="-150 -100 300 252" aria-hidden="true">{@html host()}</svg>
 </main>
+
+<style>
+  .host { display: block; margin-top: auto; width: 100%; max-height: 34vh; }
+</style>

@@ -73,8 +73,8 @@
       img.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w * 3}" height="${h * 3}" viewBox="${box}">${art}</svg>`)}`;
       return { c, w, h };
     };
-    const smile = sprite(host(), '-112 -100 224 254', 124, 140.6);
-    const laugh = sprite(host(false, 'glow'), '-112 -100 224 254', 124, 140.6);
+    const smile = sprite(host(), '-112 -100 224 229', 124, 126.8);
+    const laugh = sprite(host(false, 'glow'), '-112 -100 224 229', 124, 126.8);
     const ART: Record<Kind, ReturnType<typeof sprite>> = {
       drop: sprite(drop(0, 0, 1, '#3f7f86'), '-26 -30 52 64', 42, 51.7),
       gold: sprite(drop(0, 0, 1, '#e8b64c'), '-26 -30 52 64', 48, 59),
@@ -234,7 +234,7 @@
       ctx.rotate(Math.max(-0.2, Math.min(0.2, lean)));
       ctx.scale(1 + squash * 0.06, 1 - squash * 0.08);
       const s = joy > 0 && !hurt ? laugh : smile;
-      ctx.drawImage(s.c, -s.w / 2, -s.h - 10 + idle, s.w, s.h);
+      ctx.drawImage(s.c, -s.w / 2, -s.h - 24 + idle, s.w, s.h);
       if (shield > 0) {
         const fade = Math.min(1, shield), bubble = ctx.createRadialGradient(0, -62, 50, 0, -62, 92);
         bubble.addColorStop(0, 'rgb(255 255 255 / 0)');
