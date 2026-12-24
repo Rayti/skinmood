@@ -88,7 +88,7 @@
 <style>
   .title { display: flex; justify-content: space-between; align-items: center; }
   .pad { padding-bottom: 8px; gap: 10px; }
-  .scene { perspective: 900px; margin: 0 auto; width: min(100% - 32px, 50vh); }
+  .scene { perspective: 900px; margin: 0 auto; width: min(100% - 32px, 86vh - 260px); }
   .house { position: relative; transform-style: preserve-3d; transition: transform 0.5s ease-out; filter: drop-shadow(0 18px 22px rgb(94 45 40 / 0.28)); }
   .house svg { display: block; width: 100%; }
   .night { transition: opacity 1.1s; }
@@ -96,7 +96,7 @@
   .walker { transition: transform 1.2s cubic-bezier(0.45, 0, 0.3, 1); }
   .hop { animation: hop 0.4s ease-in-out infinite alternate; }
   .spot { position: absolute; width: 46.7%; height: 27.4%; border-radius: 6px; text-decoration: none; }
-  .spot span { position: absolute; left: 6px; top: 6px; padding: 5px 9px; border-radius: 13px; background: rgb(255 255 255 / 0.88); color: var(--ink); font-weight: 600; font-size: 13px; box-shadow: 0 2px 6px rgb(45 35 80 / 0.2); }
+  .spot span { position: absolute; left: 6px; top: 6px; padding: 5px 9px; border-radius: 13px; background: rgb(255 255 255 / 0.88); color: var(--ink); font-weight: 600; font-size: clamp(11px, 3.3vw, 13px); white-space: nowrap; box-shadow: 0 2px 6px rgb(45 35 80 / 0.2); }
   .spot.done span { background: #fbe6b2; }
   .spot.current { box-shadow: 0 0 0 3px var(--gold), 0 0 26px 4px rgb(255 214 120 / 0.8); animation: call 2.2s ease-in-out infinite; }
   .spot.current span { background: var(--ink); color: #fff; }

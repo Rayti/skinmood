@@ -8,8 +8,9 @@ let count = 0;
 /** Gradients and clip paths need ids that are unique in the page. */
 export const uid = () => `p${++count}`;
 
-const parts = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-/** Blends color `a` towards `b`; both are #rrggbb. */
+const parts = (hex: string) =>
+  hex.length === 4 ? [1, 2, 3].map((i) => parseInt(hex[i] + hex[i], 16)) : [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+/** Blends color `a` towards `b`; both are #rgb or #rrggbb. */
 export function mix(a: string, b: string, t: number): string {
   const y = parts(b);
   return '#' + parts(a).map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
